@@ -1,4 +1,7 @@
-package com.discountplatform.domain;
+package com.discountplatform.domain.constraint;
+
+import com.discountplatform.domain.Cart;
+import com.discountplatform.domain.CartItem;
 
 /**
  * Requires the customer to have entered a specific voucher code.
@@ -8,7 +11,8 @@ public record VoucherCodeConstraint(String code) implements ConstraintRule {
 
     @Override
     public boolean isSatisfied(CartItem item, Cart cart) {
-        return cart.appliedVoucherCode() != null
-                && code.equalsIgnoreCase(cart.appliedVoucherCode());
+        return cart.appliedVoucherCode()
+                .map(code::equalsIgnoreCase)
+                .orElse(false);
     }
 }

@@ -1,5 +1,9 @@
 package com.discountplatform.domain;
 
+import com.discountplatform.domain.constraint.Constraints;
+
+import java.util.Optional;
+
 /**
  * A discount rule loaded from the registry.
  *
@@ -8,7 +12,7 @@ package com.discountplatform.domain;
  * @param priority    Processing order — lower value is applied first.
  * @param stackable   Whether this discount stacks on top of other non-stackable discounts.
  * @param value       How the discount is calculated (percentage, etc.).
- * @param maxCap      Optional ceiling on the discount; null means no cap.
+ * @param maxCap      Optional ceiling on the discount.
  * @param constraints Eligibility rules — all must pass per item.
  */
 public record Discount(
@@ -17,7 +21,7 @@ public record Discount(
         int priority,
         boolean stackable,
         DiscountValue value,
-        Money maxCap,          // null = no cap
+        Optional<Money> maxCap,
         Constraints constraints
 ) implements Comparable<Discount> {
 

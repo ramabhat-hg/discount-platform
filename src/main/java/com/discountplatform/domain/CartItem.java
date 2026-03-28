@@ -5,16 +5,16 @@ package com.discountplatform.domain;
  *
  * @param itemId    Unique identifier for this cart line (e.g. SKU or UUID).
  * @param name      Human-readable product name.
- * @param brand     Brand of the item.
- * @param category  Product category.
+ * @param brand     Brand of the item (free-form string, sourced from DB).
+ * @param category  Product category (free-form string, sourced from DB).
  * @param unitPrice Price for one unit (in paise).
  * @param quantity  Number of units.
  */
 public record CartItem(
         String itemId,
         String name,
-        Brand brand,
-        Category category,
+        String brand,
+        String category,
         Money unitPrice,
         int quantity
 ) {

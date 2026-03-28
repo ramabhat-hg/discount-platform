@@ -1,4 +1,7 @@
-package com.discountplatform.domain;
+package com.discountplatform.domain.constraint;
+
+import com.discountplatform.domain.Cart;
+import com.discountplatform.domain.CartItem;
 
 import java.util.List;
 

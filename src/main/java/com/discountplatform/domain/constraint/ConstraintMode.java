@@ -1,4 +1,4 @@
-package com.discountplatform.domain;
+package com.discountplatform.domain.constraint;
 
 public enum ConstraintMode {
     /** The item/cart field must be in the allowed set. */
