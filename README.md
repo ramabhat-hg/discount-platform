@@ -315,18 +315,20 @@ Item-level eligibility is checked first so that excluded items never reach
 the calculator.
 
 ```mermaid
-flowchart TD
-    A([Cart + Discount Registry]) --> B[Sort discounts by priority]
-    B --> C{For each Discount}
-
-    C --> D[Eligibility Checker\nfilter eligible CartItems\ncheck cart-level constraints]
-    D -->|no eligible items| E([Skip — record in skippedDiscounts])
-    D -->|eligible items| F[Amount Calculator\nraw = eligibleSubtotal × %\napplied multiplicatively]
-    F --> G[Cap Enforcer\napplied = min · raw · maxCap]
-    G --> H[Reasoning Builder\nappend to applied / skipped log]
+flowchart TB
+    A(["Cart + Discount Registry"]) --> B["Sort discounts by priority"]
+    B --> C{"For each Discount"}
+    C --> D["Eligibility Checker
+    filter eligible CartItems
+    check cart-level constraints"]
+    D -- no eligible items --> E(["Skip — record in skippedDiscounts"])
+    D -- eligible items --> F["Amount Calculator
+    raw = eligibleSubtotal ×
+    applied multiplicatively"]
+    F --> G["Cap Enforcer applied = min (raw, maxCap)"]
+    G --> H["Reasoning Builder<br>append to applied/skipped log"]
     H --> C
-
-    C -->|all discounts done| I([DiscountResult])
+    C -- all discounts done --> I(["DiscountResult"])
 ```
 
 ### Package Structure
