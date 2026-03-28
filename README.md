@@ -202,7 +202,7 @@ record SkippedDiscount(
     "rules": [
       { "type": "BRAND",   "mode": "EXCLUDE", "values": ["NIKE"] },
       { "type": "TIER",    "mode": "INCLUDE", "values": ["REGULAR", "SILVER", "GOLD"] },
-      { "type": "VOUCHER_CODE",               "value":  "SUPER69" }
+      { "type": "VOUCHER_CODE", "value":  "SUPER69" }
     ]
   }
 }
@@ -221,7 +221,7 @@ record SkippedDiscount(
   "constraints": {
     "rules": [
       { "type": "PAYMENT_METHOD", "mode": "INCLUDE", "values": ["ICICI_CREDIT_CARD"] },
-      { "type": "MIN_CART_VALUE",                    "value":  { "amountPaise": 200000 } }
+      { "type": "MIN_CART_VALUE", "value":  { "amountPaise": 200000 } }
     ]
   }
 }

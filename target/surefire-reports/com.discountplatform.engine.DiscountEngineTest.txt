@@ -1,0 +1,16 @@
+-------------------------------------------------------------------------------
+Test set: com.discountplatform.engine.DiscountEngineTest
+-------------------------------------------------------------------------------
+Tests run: 17, Failures: 1, Errors: 0, Skipped: 0, Time elapsed: 0.075 s <<< FAILURE! -- in com.discountplatform.engine.DiscountEngineTest
+com.discountplatform.engine.DiscountEngineTest.workedExample_finalPriceMatchesReadme -- Time elapsed: 0.004 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: Final price should be ₹5,377.92 (537792 paise) ==> expected: <537792> but was: <537794>
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+	at org.junit.jupiter.api.AssertEquals.failNotEqual(AssertEquals.java:197)
+	at org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:166)
+	at org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:664)
+	at com.discountplatform.engine.DiscountEngineTest.workedExample_finalPriceMatchesReadme(DiscountEngineTest.java:121)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+
